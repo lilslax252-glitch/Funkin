@@ -36,6 +36,7 @@ jobs:
 
       - name: Configure Lime and Build Android
         run: |
+          sudo apt-get update && sudo apt-get install -y libwayland-dev wayland-protocols libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev libasound2-dev libpulse-dev
           haxelib run lime rebuild linux
           haxelib run lime setup -y
           haxelib run lime setup android -y --sdk=$ANDROID_HOME --ndk=$ANDROID_HOME/ndk/29.0.13113456 --jdk=$JAVA_HOME
