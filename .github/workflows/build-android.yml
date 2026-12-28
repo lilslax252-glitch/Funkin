@@ -33,7 +33,8 @@ jobs:
           haxelib --global update haxelib
           haxelib install hmm
           mkdir -p .haxelib/hxcpp
-          git clone https://github.com .haxelib/hxcpp/git
+          HX_REPO="FunkinCrew/hxcpp.git"
+          git clone https://github.com/${HX_REPO} .haxelib/hxcpp/git
           git -C .haxelib/hxcpp/git checkout 0376e9b19af9a4d91f9d9afc131a358467856a10
           echo "git" > .haxelib/hxcpp/.current
           haxelib run hmm install
