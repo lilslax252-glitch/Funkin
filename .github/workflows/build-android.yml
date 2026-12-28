@@ -36,6 +36,7 @@ jobs:
 
       - name: Configure Lime and Build Android
         run: |
+          haxelib run lime rebuild linux
           haxelib run lime setup -y
           haxelib run lime setup android -y --sdk=$ANDROID_HOME --ndk=$ANDROID_HOME/ndk/29.0.13113456 --jdk=$JAVA_HOME
           haxelib run lime rebuild android
