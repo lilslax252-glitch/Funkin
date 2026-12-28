@@ -36,13 +36,10 @@ jobs:
 
       - name: Configure Lime and Build Android
         run: |
+          sudo apt-get update && sudo apt-get install -y libdbus-1-dev libwayland-dev wayland-protocols libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev libasound2-dev libpulse-dev
           (cd .haxelib/hxcpp/git/tools/run && haxe compile.hxml)
           (cd .haxelib/hxcpp/git/tools/hxcpp && haxe compile.hxml)
-          haxelib install lime --always
-          LIME_REL=$(ls -d .haxelib/lime/[0-9]* | head -n 1)
-          mkdir -p .haxelib/lime/git/ndll/Linux64
-          cp -r "$LIME_REL/ndll/Linux64/"* .haxelib/lime/git/ndll/Linux64/
-          echo "git" > .haxelib/lime/.current
+          haxelib run lime rebuild linux -64
           printf "%s\n%s\n%s\n" "$ANDROID_HOME" "$ANDROID_HOME/ndk/29.0.13113456" "$JAVA_HOME" | haxelib run lime setup android
           haxelib run lime rebuild android -arm64
           haxelib run lime build android -arm64
