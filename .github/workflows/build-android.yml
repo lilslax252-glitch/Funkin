@@ -43,8 +43,7 @@ jobs:
           mkdir -p .haxelib/lime/git/ndll/Linux64
           cp -r "$LIME_REL/ndll/Linux64/"* .haxelib/lime/git/ndll/Linux64/
           echo "git" > .haxelib/lime/.current
-          mkdir -p ~/.lime
-          printf '<config>\n<section id="android">\n<set name="SDK" value="%s" />\n<set name="NDK" value="%s/ndk/29.0.13113456" />\n<set name="JAVA_HOME" value="%s" />\n</section>\n</config>\n' "$ANDROID_HOME" "$ANDROID_HOME" "$JAVA_HOME" > ~/.lime/config.xml
+          printf "%s\n%s\n%s\n" "$ANDROID_HOME" "$ANDROID_HOME/ndk/29.0.13113456" "$JAVA_HOME" | haxelib run lime setup android
           haxelib run lime rebuild android -arm64
           haxelib run lime build android -arm64
 
