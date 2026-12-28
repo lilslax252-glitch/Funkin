@@ -1,6 +1,6 @@
 [submodule "assets"]
 	path = assets
-	url = https://github.com/FunkinCrew/Funkin.assets
+	url = https://github.com/lilslax252-glitch/funkin.assets.git
 [submodule "art"]
 	path = art
 	url = https://github.com/FunkinCrew/Funkin.art

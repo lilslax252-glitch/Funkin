@@ -30,6 +30,7 @@ jobs:
 
       - name: Install dependencies via hmm
         run: |
+          haxelib --global update haxelib
           haxelib install hmm
           haxelib run hmm install
 
