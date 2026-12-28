@@ -32,7 +32,7 @@ jobs:
         run: |
           haxelib --global update haxelib
           haxelib install hmm
-          haxelib run hmm install
+          for i in 1 2 3; do haxelib run hmm install && break || sleep 5; done
 
       - name: Configure Lime and Build Android
         run: |
