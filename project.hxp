@@ -173,7 +173,7 @@ class Project extends HXProject
   /**
    * The songs whose audio files should be embedded inside the executable.
    */
-  static final EMBED_SONGS_AUDIO:Array<String> = ["spaghetti"];
+  static final EMBED_SONGS_AUDIO:Array<String> = ["spaghetti", "irida"];
 
   //
   // BUILD FLAGS
