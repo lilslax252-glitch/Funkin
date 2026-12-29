@@ -42,7 +42,7 @@ jobs:
           haxelib run lime rebuild linux -64
           printf "%s\n%s\n%s\n" "$ANDROID_HOME" "$ANDROID_HOME/ndk/29.0.13113456" "$JAVA_HOME" | haxelib run lime setup android
           haxelib run lime rebuild android -arm64
-          haxelib run lime build android -arm64
+          haxelib run lime build android -Darm64 -arm64
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
